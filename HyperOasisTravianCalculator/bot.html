@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperFarmbotTravian – Travian Farming Bot</title>
+<meta name="claude:search" content="Strona programu HyperFarmbotTravian, który automatycznie wysyła farmlisty w Travianie. Zrzut ekranu programu, lista funkcji, cena 70 dolarów za licencję i adres e-mail do kontaktu.">
+<meta name="description" content="HyperFarmbotTravian: automated Travian farm list launcher. $70 per license.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<!--
+  ===== GOOGLE ADSENSE =====
+  Po akceptacji strony w AdSense wklej tu (na KAŻDEJ podstronie) skrypt od Google, np.:
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+ <div class="hwrap">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="HyperOasisTravianCalculator logo" width="52" height="52"><span class="bt">HyperOasis<span>Travian</span>Calculator</span></a>
+  <nav aria-label="Menu"><a href="index.html" data-t="nav1"></a><a href="crop.html" data-t="nav2"></a><a href="counter.html" data-t="nav3"></a><a href="raid.html" data-t="nav5"></a><a href="artefacts.html" data-t="nav6"></a><a href="bot.html" data-t="nav4" class="on" aria-current="page"></a></nav>
+ </div>
+</header>
+
+<div class="layout">
+ <!-- REKLAMA: lewy pasek (160x600). Wklej tu kod jednostki reklamowej AdSense. -->
+ <aside class="ad side" aria-label="Ad"><span data-t="ad"></span></aside>
+
+ <main>
+  <div class="abnote" data-t="abnote"></div>
+  <!-- ============================================================
+       PODSTRONA BOTA — teksty zmieniasz w pliku bot.html na dole,
+       w obiekcie PT (wersja "pl" i "en"). Obrazek: plik bot.jpg
+       (podmień na nowy screenshot o tej samej nazwie).
+       ============================================================ -->
+  <h1 class="ptitle" data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="botgrid">
+   <figure class="shot"><img src="bot.jpg" alt="HyperFarmbotTravian screenshot" width="741" height="900"><figcaption data-t="cap"></figcaption></figure>
+   <div>
+    <section class="card">
+     <h2 data-t="hFeat"></h2>
+     <ul class="feat">
+      <li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li><li data-t="f5"></li>
+     </ul>
+    </section>
+    <section class="buy">
+     <div class="price"><b>$70</b><span data-t="per"></span></div>
+     <div><p data-t="buyP"></p><a class="mail" href="mailto:hyperfarmbottravian@gmail.com">hyperfarmbottravian@gmail.com</a></div>
+    </section>
+    <p class="warn" data-t="warn"></p>
+   </div>
+  </div>
+  <style>
+  .botgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+  .shot{margin:0;background:#0f1a12;border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(113,46,30,.18)}
+  .shot img{width:100%;height:auto;display:block;border-radius:10px}
+  .shot figcaption{color:#b5c2b5;font-size:13px;padding:8px 4px 2px}
+  .feat{margin:0;padding-left:20px}.feat li{margin:6px 0}
+  .feat li::marker{color:var(--or)}
+  .buy{margin-top:16px;border-radius:16px;background:#712E1E;color:#FFD5AF;padding:20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .buy .price{background:#FFD5AF;color:#712E1E;border-radius:12px;padding:10px 16px;text-align:center}
+  .buy .price b{display:block;font:800 34px/1 Outfit,system-ui,sans-serif}
+  .buy p{margin:0 0 4px}.buy .mail{color:#fff;font-weight:800;font-size:18px;overflow-wrap:anywhere}
+  .warn{font-size:13px;color:var(--mute);margin-top:12px}
+  @media(max-width:820px){.botgrid{grid-template-columns:minmax(0,1fr)}}
+  </style>
+
+ </main>
+
+ <!-- REKLAMA: prawy pasek (160x600). Wklej tu kod jednostki reklamowej AdSense. -->
+ <aside class="ad side" aria-label="Ad"><span data-t="ad"></span></aside>
+</div>
+
+<footer><span data-t="foot"></span> · <a href="privacy.html" data-t="privacy"></a></footer>
+<script src="common.js"></script>
+<script>
+{
+/* ===== EDYTUJ TUTAJ teksty podstrony bota (PL i EN) ===== */
+const PT={
+ pl:{title:"HyperFarmbotTravian",
+  lead:"Program, który za ciebie klika „wyślij farmlistę” w Travianie w ustalonych odstępach — bez siedzenia przy komputerze.",
+  cap:"Okno programu HyperFarmbotTravian",
+  hFeat:"Co potrafi",
+  f1:"Automatycznie wysyła farmlisty w wybranym odstępie (w sekundach).",
+  f2:"Losowe opóźnienie ±10 s, żeby wysyłki nie były idealnie równe.",
+  f3:"Ustawiasz czas działania w minutach — bot sam się zatrzyma.",
+  f4:"Podgląd statusu, liczby kliknięć, czasu do następnej wysyłki i logów.",
+  f5:"Działa z przeglądarką Opera na twoim komputerze.",
+  per:"za licencję",
+  buyP:"Chcesz kupić licencję albo masz pytania? Napisz na:",
+  warn:"Używanie programów automatyzujących może być niezgodne z regulaminem gry. Korzystasz na własną odpowiedzialność."},
+ en:{title:"HyperFarmbotTravian",
+  lead:"A program that clicks “send farm list” in Travian for you at set intervals — no need to sit at the computer.",
+  cap:"HyperFarmbotTravian program window",
+  hFeat:"Features",
+  f1:"Automatically sends farm lists at the interval you choose (in seconds).",
+  f2:"Random delay of ±10 s so sends are not perfectly regular.",
+  f3:"Set the run time in minutes — the bot stops by itself.",
+  f4:"Live status, click count, time to next send and logs.",
+  f5:"Works with the Opera browser on your computer.",
+  per:"per license",
+  buyP:"Want to buy a license or have questions? Email:",
+  warn:"Using automation software may violate the game's rules. Use at your own risk."}
+};
+HT.init(PT);
+}
+</script>
+</body>
+</html>

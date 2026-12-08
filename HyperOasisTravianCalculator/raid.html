@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raid tracker – HyperOasisTravianCalculator</title>
+<meta name="claude:search" content="Raid tracker do Traviana. Wklejasz top 10 grabieżców tygodnia kilka razy, zapisujesz migawki z godziną, a strona liczy, ile każdy gracz zgrabił pomiędzy nimi, na godzinę i na dzień. Historia migawek w przeglądarce.">
+<meta name="description" content="Travian raid tracker: paste the weekly top 10 robbers several times and see how much each player raided between snapshots.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<!--
+  ===== GOOGLE ADSENSE =====
+  Po akceptacji strony w AdSense wklej tu (na KAŻDEJ podstronie) skrypt od Google, np.:
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+ <div class="hwrap">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="HyperOasisTravianCalculator logo" width="52" height="52"><span class="bt">HyperOasis<span>Travian</span>Calculator</span></a>
+  <nav aria-label="Menu"><a href="index.html" data-t="nav1"></a><a href="crop.html" data-t="nav2"></a><a href="counter.html" data-t="nav3"></a><a href="raid.html" data-t="nav5" class="on" aria-current="page"></a><a href="artefacts.html" data-t="nav6"></a><a href="bot.html" data-t="nav4"></a></nav>
+ </div>
+</header>
+
+<div class="layout">
+ <!-- REKLAMA: lewy pasek (160x600). Wklej tu kod jednostki reklamowej AdSense. -->
+ <aside class="ad side" aria-label="Ad"><span data-t="ad"></span></aside>
+
+ <main>
+  <div class="abnote" data-t="abnote"></div>
+  <h1 class="ptitle" data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <section class="card">
+   <label for="list" data-t="paste"></label>
+   <textarea id="list" spellcheck="false" data-tp="ph" style="min-height:240px;resize:vertical;font:14px/1.4 ui-monospace,Consolas,monospace"></textarea>
+   <div class="fields" style="margin-top:12px;align-items:end">
+    <div><label for="d" data-t="when"></label><div class="pair"><input id="d" type="date"><input id="tm" type="time" aria-label="time"></div></div>
+    <div class="row" style="margin:0"><button class="btn ghost" id="nowB" type="button" data-t="now"></button><button class="btn" id="add" type="button" data-t="add"></button><button class="btn ghost" id="reset" type="button" data-t="reset"></button></div>
+   </div>
+   <div class="msg" id="msg"></div>
+  </section>
+  <section class="card" style="margin-top:16px">
+   <h2 data-t="hHist"></h2>
+   <ul id="hist" class="hist"></ul>
+  </section>
+
+  <!-- REKLAMA: poziomy baner (responsywny). Wklej tu kod jednostki AdSense. -->
+  <div class="ad inline" aria-label="Ad"><span data-t="ad"></span></div>
+
+  <section class="card">
+   <div class="thead"><h2 data-t="hRes"></h2><button class="btn" id="copy" type="button" data-t="copy"></button></div>
+   <div class="fields" style="margin-bottom:14px">
+    <div><label for="from" data-t="from"></label><select id="from"></select></div>
+    <div><label for="to" data-t="to"></label><select id="to"></select></div>
+   </div>
+   <div class="strip" style="margin:0 0 14px">
+    <div class="main"><div class="big" id="sTotal">–</div><div class="bigl" data-t="total"></div></div>
+    <div class="st"><b id="sPeriod">–</b><small data-t="period"></small></div>
+    <div class="st"><b id="sTop">–</b><small data-t="top"></small></div>
+   </div>
+   <div class="scroll"><table class="stack"><thead><tr>
+    <th class="n" data-t="cRank"></th><th data-t="cPlayer"></th><th class="n" data-t="cFrom"></th><th class="n" data-t="cTo"></th><th class="n" data-t="cGain"></th><th class="n" data-t="cHour"></th><th class="n" data-t="cDay"></th>
+   </tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+  <details><summary data-t="howTitle"></summary><div data-th="how"></div></details>
+  <style>
+  .hist{list-style:none;margin:0;padding:0}.hist li{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+  .hist li span{color:var(--mute);font-size:14px}.hist li button{margin-inline-start:auto;min-height:36px;padding:6px 12px;font-size:14px}.hist .muted{color:var(--mute)}
+  </style>
+
+  <!-- Mały pasek z botem. Treść: plik common.js (promoT / promoP / promoGo). -->
+  <div class="promo"><b data-t="promoT"></b><span data-t="promoP"></span><a href="mailto:hyperfarmbottravian@gmail.com">hyperfarmbottravian@gmail.com</a><a class="go" href="bot.html" data-t="promoGo"></a></div>
+ </main>
+
+ <!-- REKLAMA: prawy pasek (160x600). Wklej tu kod jednostki reklamowej AdSense. -->
+ <aside class="ad side" aria-label="Ad"><span data-t="ad"></span></aside>
+</div>
+
+<footer><span data-t="foot"></span> · <a href="privacy.html" data-t="privacy"></a></footer>
+<script src="common.js"></script>
+<script src="raid.js"></script>
+</body>
+</html>

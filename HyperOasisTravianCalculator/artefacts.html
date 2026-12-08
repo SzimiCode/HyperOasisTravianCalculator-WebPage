@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artefact map – HyperOasisTravianCalculator</title>
+<meta name="claude:search" content="Mapa artefaktów w Travianie. Interaktywny wykres z przykładowym rozkładem unikatowych, dużych i małych artefaktów wokół środka mapy w spiralach, ze skalowaniem do serwera.">
+<meta name="description" content="Travian artefact map: example layout of unique, great and small artefacts around the map centre, scaled to your server.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<!--
+  ===== GOOGLE ADSENSE =====
+  Po akceptacji strony w AdSense wklej tu (na KAŻDEJ podstronie) skrypt od Google, np.:
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+ <div class="hwrap">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="HyperOasisTravianCalculator logo" width="52" height="52"><span class="bt">HyperOasis<span>Travian</span>Calculator</span></a>
+  <nav aria-label="Menu"><a href="index.html" data-t="nav1"></a><a href="crop.html" data-t="nav2"></a><a href="counter.html" data-t="nav3"></a><a href="raid.html" data-t="nav5"></a><a href="artefacts.html" data-t="nav6" class="on" aria-current="page"></a><a href="bot.html" data-t="nav4"></a></nav>
+ </div>
+</header>
+
+<div class="layout">
+ <!-- REKLAMA: lewy pasek (160x600). Wklej tu kod jednostki reklamowej AdSense. -->
+ <aside class="ad side" aria-label="Ad"><span data-t="ad"></span></aside>
+
+ <main>
+  <div class="abnote" data-t="abnote"></div>
+  <h1 class="ptitle" data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <section class="card">
+   <div class="fields">
+    <div><label for="rad"><span data-t="scale"></span>: <b id="radv">21</b></label><input id="rad" type="range" min="15" max="35" step="1" value="21" style="padding:0;min-height:44px;accent-color:#712E1E"><div class="hint" data-t="scaleHint"></div></div>
+    <div><span class="lbl" data-t="show"></span>
+     <div class="checks"><label><input type="checkbox" id="fU" checked><span data-t="tierU"></span></label><label><input type="checkbox" id="fG" checked><span data-t="tierG"></span></label><label><input type="checkbox" id="fS" checked><span data-t="tierS"></span></label><label><input type="checkbox" id="fL" checked><span data-t="lines"></span></label><label><input type="checkbox" id="fT"><span data-t="labels"></span></label></div></div>
+   </div>
+   <div id="mapwrap" class="mapwrap"><svg id="map" role="img" aria-label="Artefact map"></svg><div id="tip" class="tip"></div></div>
+   <div id="legend" class="legend"></div>
+   <p class="rnd" data-t="rnd"></p>
+   <p class="hint" data-t="src"></p>
+  </section>
+
+  <!-- REKLAMA: poziomy baner (responsywny). Wklej tu kod jednostki AdSense. -->
+  <div class="ad inline" aria-label="Ad"><span data-t="ad"></span></div>
+
+  <section class="card">
+   <h2 data-t="hFacts"></h2>
+   <div data-th="facts" class="facts"></div>
+  </section>
+  <style>
+  .checks{display:flex;flex-wrap:wrap;gap:6px 14px}.checks label{display:flex;align-items:center;gap:6px;font-weight:600;margin:0;min-height:32px;cursor:pointer}
+  .checks input{width:18px;height:18px;min-height:0;accent-color:#712E1E}
+  .mapwrap{position:relative;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  #map{display:block;width:100%;height:auto;aspect-ratio:1;max-height:820px}
+  #map .gl{stroke:#f1e4d8;stroke-width:.35}#map .ax{stroke:#cdb8a6;stroke-width:.6}
+  #map .tk{font:4px "Nunito Sans",sans-serif;fill:#9a8a7a;text-anchor:middle}
+  #map .lb{font:600 3.6px "Nunito Sans",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:1px}
+  #map .me{font:800 4.4px "Nunito Sans",sans-serif;fill:#712E1E;text-anchor:middle}
+  #map .core{fill:#712E1E;fill-opacity:.07}
+  #map .pt{cursor:pointer}#map .pt:hover circle{stroke:#3b1e16;stroke-width:1.2}
+  .tip{position:absolute;display:none;pointer-events:none;background:#3b1e16;color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;max-width:260px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;font-weight:600}.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+  .rnd{margin:12px 0 0;background:var(--gl);color:#712E1E;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px}
+  .facts ul{margin:0;padding-left:20px}.facts li{margin:7px 0}.facts li::marker{color:var(--or)}
+  </style>
+
+  <!-- Mały pasek z botem. Treść: plik common.js (promoT / promoP / promoGo). -->
+  <div class="promo"><b data-t="promoT"></b><span data-t="promoP"></span><a href="mailto:hyperfarmbottravian@gmail.com">hyperfarmbottravian@gmail.com</a><a class="go" href="bot.html" data-t="promoGo"></a></div>
+ </main>
+
+ <!-- REKLAMA: prawy pasek (160x600). Wklej tu kod jednostki reklamowej AdSense. -->
+ <aside class="ad side" aria-label="Ad"><span data-t="ad"></span></aside>
+</div>
+
+<footer><span data-t="foot"></span> · <a href="privacy.html" data-t="privacy"></a></footer>
+<script src="common.js"></script>
+<script src="art.js"></script>
+</body>
+</html>

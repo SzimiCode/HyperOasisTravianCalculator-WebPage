@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop calculator – HyperOasisTravianCalculator</title>
+<meta name="claude:search" content="Kalkulator zboża do Traviana. Wybierasz typ wioski (6c–18c), stolicę, oazy i bonus złota, a strona podaje kolejność rozbudowy pól zboża, młyna, piekarni, rezydencji bohatera i wodociągów według najszybszego zwrotu. Tabela kroków z produkcją i dniami do zwrotu.">
+<meta name="description" content="Travian capital crop calculator: optimal order of crop fields, flour mill, bakery, hero's mansion oases and waterworks by return on investment.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<!--
+  ===== GOOGLE ADSENSE =====
+  Po akceptacji strony w AdSense wklej tu (na KAŻDEJ podstronie) skrypt od Google, np.:
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+ <div class="hwrap">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="HyperOasisTravianCalculator logo" width="52" height="52"><span class="bt">HyperOasis<span>Travian</span>Calculator</span></a>
+  <nav aria-label="Menu"><a href="index.html" data-t="nav1"></a><a href="crop.html" data-t="nav2" class="on" aria-current="page"></a><a href="counter.html" data-t="nav3"></a><a href="raid.html" data-t="nav5"></a><a href="artefacts.html" data-t="nav6"></a><a href="bot.html" data-t="nav4"></a></nav>
+ </div>
+</header>
+
+<div class="layout">
+ <!-- REKLAMA: lewy pasek (160x600). Wklej tu kod jednostki reklamowej AdSense. -->
+ <aside class="ad side" aria-label="Ad"><span data-t="ad"></span></aside>
+
+ <main>
+  <div class="abnote" data-t="abnote"></div>
+  <h1 class="ptitle" data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <section class="card">
+   <div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(128px,1fr))">
+    <div><label for="spd" data-t="spd"></label><select id="spd"><option value="1">x1</option><option value="2">x2</option><option value="3">x3</option><option value="5">x5</option><option value="10">x10</option></select><div class="hint" data-t="spdHint"></div></div>
+    <div><label for="fc" data-t="fc"></label><select id="fc"><option value="6">6c</option><option value="7">7c</option><option value="9">9c</option><option value="15" selected>15c</option><option value="18">18c</option></select></div>
+    <div><label for="cap" data-t="cap"></label><select id="cap"><option value="1" data-t="yes"></option><option value="0" data-t="no"></option></select></div>
+    <div><label for="mx" data-t="mx"></label><select id="mx"><option value="20" selected>20</option><option value="21">21</option></select><div class="hint" data-t="mxHint"></div></div>
+    <div><label for="eg" data-t="eg"></label><select id="eg"><option value="0" data-t="no"></option><option value="1" data-t="yes"></option></select><div class="hint" data-t="egHint"></div></div>
+    <div><label for="gold" data-t="gold"></label><select id="gold"><option value="1" data-t="gold25"></option><option value="0" data-t="no"></option></select></div>
+   </div>
+   <div class="lbl" style="margin-top:16px" data-t="oases"></div>
+   <div class="fields">
+    <div><select id="o1" aria-label="1"><option value="50">50%</option><option value="25">25%</option><option value="0" data-t="none"></option></select></div>
+    <div><select id="o2" aria-label="2"><option value="50">50%</option><option value="25">25%</option><option value="0" data-t="none"></option></select></div>
+    <div><select id="o3" aria-label="3"><option value="50">50%</option><option value="25">25%</option><option value="0" data-t="none"></option></select></div>
+   </div>
+   <div class="hint" data-t="oHint"></div>
+   <div class="strip" aria-live="polite">
+    <div class="main"><div class="big" id="final">0</div><div class="bigl" data-t="finalL"></div></div>
+    <div class="st"><b id="nSteps">0</b><small data-t="steps"></small></div>
+    <div class="st"><b id="tCost">0</b><small data-t="tcost"></small></div>
+    <div class="st"><b id="firstB">–</b><small data-t="firstB"></small></div>
+   </div>
+  </section>
+
+  <!-- REKLAMA: poziomy baner (responsywny). Wklej tu kod jednostki AdSense. -->
+  <div class="ad inline" aria-label="Ad"><span data-t="ad"></span></div>
+
+  <section class="card tablecard">
+   <div class="thead"><h2 data-t="table"></h2><button class="btn" id="copy" type="button" data-t="copy"></button></div>
+   <div class="scroll"><table class="stack"><thead><tr>
+    <th class="n">#</th><th data-t="cB"></th><th data-t="cF"></th><th class="n" data-t="cP"></th><th data-t="cA"></th><th class="n" data-t="cC"></th><th class="n" data-t="cR"></th>
+   </tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+  <details><summary data-t="howTitle"></summary><div data-th="how"></div></details>
+
+  <!-- Mały pasek z botem. Treść: plik common.js (promoT / promoP / promoGo). -->
+  <div class="promo"><b data-t="promoT"></b><span data-t="promoP"></span><a href="mailto:hyperfarmbottravian@gmail.com">hyperfarmbottravian@gmail.com</a><a class="go" href="bot.html" data-t="promoGo"></a></div>
+ </main>
+
+ <!-- REKLAMA: prawy pasek (160x600). Wklej tu kod jednostki reklamowej AdSense. -->
+ <aside class="ad side" aria-label="Ad"><span data-t="ad"></span></aside>
+</div>
+
+<footer><span data-t="foot"></span> · <a href="privacy.html" data-t="privacy"></a></footer>
+<script src="common.js"></script>
+<script src="crop-engine.js"></script>
+<script src="crop.js"></script>
+</body>
+</html>

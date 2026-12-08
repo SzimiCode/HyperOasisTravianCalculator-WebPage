@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counter attack calculator – HyperOasisTravianCalculator</title>
+<meta name="claude:search" content="Kalkulator kontrataku do Traviana. Podajesz koordynaty, czas dojścia ataku i prędkości jednostek, a strona liczy, kiedy wojsko atakującego wróci do domu i o której wysłać przechwytujące jednostki. Odliczanie na żywo, wiele przechwytujących.">
+<meta name="description" content="Travian counter attack calculator: find the exact departure time so your interceptor hits the attacker's village right after his troops return home.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<!--
+  ===== GOOGLE ADSENSE =====
+  Po akceptacji strony w AdSense wklej tu (na KAŻDEJ podstronie) skrypt od Google, np.:
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+ <div class="hwrap">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="HyperOasisTravianCalculator logo" width="52" height="52"><span class="bt">HyperOasis<span>Travian</span>Calculator</span></a>
+  <nav aria-label="Menu"><a href="index.html" data-t="nav1"></a><a href="crop.html" data-t="nav2"></a><a href="counter.html" data-t="nav3" class="on" aria-current="page"></a><a href="raid.html" data-t="nav5"></a><a href="artefacts.html" data-t="nav6"></a><a href="bot.html" data-t="nav4"></a></nav>
+ </div>
+</header>
+
+<div class="layout">
+ <!-- REKLAMA: lewy pasek (160x600). Wklej tu kod jednostki reklamowej AdSense. -->
+ <aside class="ad side" aria-label="Ad"><span data-t="ad"></span></aside>
+
+ <main>
+  <div class="abnote" data-t="abnote"></div>
+  <h1 class="ptitle" data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <section class="card">
+   <h2 data-t="hVillage"></h2>
+   <div class="fields">
+    <div><span class="lbl" data-t="coords"></span><div class="pair"><div><input id="dx" type="number" value="0" aria-label="x"><span>x</span></div><div><input id="dy" type="number" value="0" aria-label="y"><span>y</span></div></div></div>
+    <div><label for="arrD" data-t="arr"></label><div style="display:grid;gap:8px"><input id="arrD" type="date"><input id="arrT" type="time" step="1" aria-label="time"></div></div>
+    <div><label for="srv" data-t="srv"></label><select id="srv"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select><div class="hint" data-t="srvHint"></div></div>
+    <div><label for="off" data-t="off"></label><input id="off" type="number" min="0" step="1" value="1" inputmode="numeric"><div class="hint" data-t="offHint"></div></div>
+   </div>
+  </section>
+  <section class="card" style="margin-top:16px">
+   <h2 data-t="hAtt"></h2>
+   <div class="fields">
+    <div><span class="lbl" data-t="coords"></span><div class="pair"><div><input id="ax" type="number" value="1" aria-label="x"><span>x</span></div><div><input id="ay" type="number" value="0" aria-label="y"><span>y</span></div></div></div>
+    <div><label for="asp" data-t="usp"></label><input id="asp" type="number" min="1" step="1" value="5" inputmode="numeric"><div class="hint" data-t="uspHint"></div></div>
+    <div><label for="ats" data-t="ts"></label><input id="ats" type="number" min="0" max="20" step="1" value="0" inputmode="numeric"></div>
+    <div><label for="aart" data-t="art"></label><select id="aart"><option value="1" data-t="none"></option><option value="1.5">×1.5</option><option value="2">×2</option><option value="3">×3</option></select></div>
+    <div><label for="aboots" data-t="boots"></label><select id="aboots"><option value="0" data-t="none"></option><option value="0.25">+25%</option><option value="0.5">+50%</option><option value="0.75">+75%</option></select></div>
+    <div><label for="amap" data-t="map"></label><select id="amap"><option value="0" data-t="none"></option><option value="0.3">+30%</option><option value="0.4">+40%</option><option value="0.5">+50%</option></select></div>
+   </div>
+   <div class="hint" data-t="attHint"></div>
+  </section>
+  <div class="strip" aria-live="polite">
+   <div class="main"><div class="big" id="back">–</div><div class="bigl" data-t="backL"></div></div>
+   <div class="st"><b id="dist">–</b><small data-t="distL"></small></div>
+   <div class="st"><b id="ret">–</b><small data-t="retL"></small></div>
+  </div>
+
+  <!-- REKLAMA: poziomy baner (responsywny). Wklej tu kod jednostki AdSense. -->
+  <div class="ad inline" aria-label="Ad"><span data-t="ad"></span></div>
+
+  <section class="card">
+   <div class="thead"><h2 data-t="hInt"></h2><button class="btn" id="addI" type="button" data-t="addI"></button></div>
+   <div id="ints"></div>
+  </section>
+  <template id="itpl">
+   <div class="icard">
+    <div class="ihead"><b class="iname"></b><button class="btn ghost rm" type="button" data-t="rm"></button></div>
+    <div class="fields">
+     <div><span class="lbl" data-t="icoords"></span><div class="pair"><div><input class="ix" type="number" aria-label="x"><span>x</span></div><div><input class="iy" type="number" aria-label="y"><span>y</span></div></div><div class="hint" data-t="icHint"></div></div>
+     <div><label data-t="usp"></label><input class="isp" type="number" min="1" step="1" value="19" inputmode="numeric"></div>
+     <div><label data-t="ts"></label><input class="its" type="number" min="0" max="20" step="1" value="0" inputmode="numeric"></div>
+     <div><label data-t="art"></label><select class="iart"><option value="1" data-t="none"></option><option value="1.5">×1.5</option><option value="2">×2</option><option value="3">×3</option></select></div>
+     <div><label data-t="boots"></label><select class="iboots"><option value="0" data-t="none"></option><option value="0.25">+25%</option><option value="0.5">+50%</option><option value="0.75">+75%</option></select></div>
+    </div>
+    <div class="ires"><div><small data-t="sendAt"></small><b class="isend">–</b></div><div><small data-t="inL"></small><b class="iin">–</b></div><div><small data-t="travel"></small><b class="itr">–</b></div><div><small data-t="hit"></small><b class="ihit">–</b></div></div>
+   </div>
+  </template>
+  <style>
+  .icard{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;background:var(--soft)}
+  .ihead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .iname{font:800 18px Outfit,system-ui,sans-serif;color:var(--g2)}
+  .ires{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
+  .ires div{background:var(--panel);border-radius:10px;padding:10px 12px;border-bottom:3px solid var(--or)}
+  .ires small{display:block;color:var(--mute);font-size:13px}.ires b{font:800 19px Outfit,system-ui,sans-serif;white-space:nowrap}
+  .ires .late{color:var(--bad)}
+  </style>
+  <details><summary data-t="howTitle"></summary><div data-th="how"></div></details>
+
+  <!-- Mały pasek z botem. Treść: plik common.js (promoT / promoP / promoGo). -->
+  <div class="promo"><b data-t="promoT"></b><span data-t="promoP"></span><a href="mailto:hyperfarmbottravian@gmail.com">hyperfarmbottravian@gmail.com</a><a class="go" href="bot.html" data-t="promoGo"></a></div>
+ </main>
+
+ <!-- REKLAMA: prawy pasek (160x600). Wklej tu kod jednostki reklamowej AdSense. -->
+ <aside class="ad side" aria-label="Ad"><span data-t="ad"></span></aside>
+</div>
+
+<footer><span data-t="foot"></span> · <a href="privacy.html" data-t="privacy"></a></footer>
+<script src="common.js"></script>
+<script src="counter.js"></script>
+</body>
+</html>
